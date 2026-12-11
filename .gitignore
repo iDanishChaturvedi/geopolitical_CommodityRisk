@@ -1,0 +1,28 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw downloads are re-creatable by src/data.py (Phase 3) -> not versioned
+data/raw/*
+# ...except the hand-curated event list (with source links), which cannot be re-downloaded
+!data/raw/events.csv
+# The provided CSV is 80 MB (over GitHub's 50 MB warning size); keep it out of git
+data/iran_usa_commodity_prices.csv
+
+# Model files: the two final pipelines are small (~0.8 MB each) and the deployed
+# Streamlit app needs them, so they ARE versioned; any other .joblib is not.
+models/*.joblib
+!models/pipeline.joblib
+!models/pipeline_eval.joblib
+
+# Local secrets / editor settings
+.env
+.claude/settings.local.json
+
+# Modelling table: re-created by python -m src.features (about 100 MB)
+data/processed/
+
+# Runtime cache written by the app (recent GDELT days rebuilt from public files)
+data/interim/gdelt_live_cache.csv

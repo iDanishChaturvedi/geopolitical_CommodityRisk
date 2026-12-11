@@ -1,0 +1,22 @@
+# Dependencies of the Streamlit app only (Streamlit Community Cloud reads this file
+# because it sits next to app/streamlit_app.py). The full research environment
+# (notebooks, plots) is the requirements.txt in the project root.
+#
+# Versions are the SAME as training: models/*.joblib are pickled scikit-learn /
+# imbalanced-learn / LightGBM / XGBoost objects and must be loaded with the
+# versions that created them. Choose Python 3.11 when deploying.
+imbalanced-learn==0.14.2
+joblib==1.6.0
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.2
+plotly==7.2.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+shap==0.51.0
+streamlit==1.68.0
+xgboost==3.2.0
+yfinance==1.8.0
+xlrd==2.0.2

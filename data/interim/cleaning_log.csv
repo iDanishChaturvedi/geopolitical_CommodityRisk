@@ -1,0 +1,26 @@
+step,action,rows_before,rows_after,reason
+A1,keep Country == 'USA' rows,494325,19773,"all 25 countries share identical OHLCV per (Date, Commodity) (audit F1)"
+A3,drop column Country,19773,19773,25 countries are copies of one USD series (F1); one copy kept
+A3,drop column Local_Currency,19773,19773,label only; local conversion is synthetic (F3)
+A3,drop column Price_Multiplier,19773,19773,"random noise, lag-1 autocorrelation ≈ 0 (F2)"
+A3,drop column Local_Open_Price,19773,19773,= Open × noise multiplier (F3)
+A3,drop column Local_Close_Price,19773,19773,= Close × noise multiplier (F3)
+A3,drop column Avg_Tax_Percent,19773,19773,"constant per country, synthetic (F3)"
+A3,drop column After_Tax_Price,19773,19773,"= Local_Close × (1 + tax), synthetic (F3)"
+A3,drop column Daily_Change_Pct,19773,19773,"computed on the noisy local price, corr 0.07 with real change (F4)"
+A4,drop 'USD/IRR (proxy)',19773,19162,identical to EURUSD=X on all days; carries no Iran information (audit F5)
+A4,rename 'Zinc' -> 'S&P 500',19162,19162,wrong label for the ticker actually stored (audit F5)
+A4,rename 'USD/EUR' -> 'EUR/USD',19162,19162,wrong label for the ticker actually stored (audit F5)
+A4,rename 'USD/GBP' -> 'GBP/USD',19162,19162,wrong label for the ticker actually stored (audit F5)
+A5,Rice 2024-06-17 OHLC × 100,1,1,"unit slip: 17.685 vs ≈1,800 on neighbouring days; Yahoo shows the CSV is in cents/cwt and this one day is in USD/cwt (audit F7)"
+A6,genuine provided rows,494325,19162,"494,325 -> genuine USD observations"
+B2,combine Yahoo + provided CSV,97199,97199,"provided CSV used for 28 assets in 2024-01-01..2026-05-11; Yahoo elsewhere; Yahoo throughout for ['Defense ETF', 'Gold', 'Lithium ETF', 'Rice'] (overlap check failed)"
+C1,"drop duplicate (Date, asset)",97199,97199,one price per asset per day
+C2,align to futures trading calendar,97199,96005,3004 days where >= 9 of 18 futures trade; forex-only holiday rows dropped
+C3,forward-fill gaps <= 2 days,96005,96099,94 rows filled (holiday/missing quotes); longer gaps stay NaN
+C4,drop assets / asset-years with > 10% missing,96099,95877,"assets dropped: none; asset-years dropped: [('Aluminum', 2016)]"
+C5,fix one-day spike glitches,6,6,29 rows with |ret| > 25% flagged and inspected; 6 spike glitches fixed; real events kept (see outliers.csv)
+C6,saved prices_clean.csv,96128,95877,rows = calendar × assets; second number = rows with a price
+T1,GDELT dyads -> daily tension (calendar days),28994,4362,7 actor pairs summed per publication date; weighted Goldstein/tone
+T2,flag GDELT missing / thin days -> NaN,4362,4335,"18 missing days (incl. 2025-06-15..07-01 upstream outage), 9 thin days (< 25% of trailing 30-day median); NaN = unknown, not zero"
+T3,join GPR daily index,4362,4359,backup measure covering GDELT gaps; GPR ends 2026-12-07

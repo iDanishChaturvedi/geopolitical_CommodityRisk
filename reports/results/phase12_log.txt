@@ -1,0 +1,218 @@
+1. tuning (10 candidates x 5 folds per model)
+  logreg  reusing saved search tuning_logreg.csv (10 candidates)
+  logreg  (none) best CV PR-AUC 0.2480 ± 0.0374  [0.0 min]  {'model__C': 0.026426555498053908, 'select__k': 'all'}
+Fitting 5 folds for each of 10 candidates, totalling 50 fits
+[CV 1/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__min_child_samples=200, model__n_estimators=221, model__num_leaves=7, model__reg_lambda=2.362490747747565, model__subsample=0.7783331011414365, select__k=60;, score=0.221 total time=  12.2s
+[CV 2/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__min_child_samples=200, model__n_estimators=221, model__num_leaves=7, model__reg_lambda=2.362490747747565, model__subsample=0.7783331011414365, select__k=60;, score=0.176 total time=  11.5s
+[CV 3/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__min_child_samples=200, model__n_estimators=221, model__num_leaves=7, model__reg_lambda=2.362490747747565, model__subsample=0.7783331011414365, select__k=60;, score=0.261 total time=  23.2s
+[CV 4/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__min_child_samples=200, model__n_estimators=221, model__num_leaves=7, model__reg_lambda=2.362490747747565, model__subsample=0.7783331011414365, select__k=60;, score=0.200 total time=  15.5s
+[CV 5/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__min_child_samples=200, model__n_estimators=221, model__num_leaves=7, model__reg_lambda=2.362490747747565, model__subsample=0.7783331011414365, select__k=60;, score=0.242 total time=  12.6s
+[CV 1/5] END model__colsample_bytree=0.42904180608409975, model__learning_rate=0.10440040750544663, model__min_child_samples=400, model__n_estimators=280, model__num_leaves=15, model__reg_lambda=0.1348356507325798, model__subsample=0.8887995089067299, select__k=80;, score=0.253 total time=  16.4s
+[CV 2/5] END model__colsample_bytree=0.42904180608409975, model__learning_rate=0.10440040750544663, model__min_child_samples=400, model__n_estimators=280, model__num_leaves=15, model__reg_lambda=0.1348356507325798, model__subsample=0.8887995089067299, select__k=80;, score=0.183 total time=  17.1s
+[CV 3/5] END model__colsample_bytree=0.42904180608409975, model__learning_rate=0.10440040750544663, model__min_child_samples=400, model__n_estimators=280, model__num_leaves=15, model__reg_lambda=0.1348356507325798, model__subsample=0.8887995089067299, select__k=80;, score=0.268 total time=  14.7s
+[CV 4/5] END model__colsample_bytree=0.42904180608409975, model__learning_rate=0.10440040750544663, model__min_child_samples=400, model__n_estimators=280, model__num_leaves=15, model__reg_lambda=0.1348356507325798, model__subsample=0.8887995089067299, select__k=80;, score=0.206 total time=  14.7s
+[CV 5/5] END model__colsample_bytree=0.42904180608409975, model__learning_rate=0.10440040750544663, model__min_child_samples=400, model__n_estimators=280, model__num_leaves=15, model__reg_lambda=0.1348356507325798, model__subsample=0.8887995089067299, select__k=80;, score=0.274 total time=  14.5s
+[CV 1/5] END model__colsample_bytree=0.5061695553391381, model__learning_rate=0.016362239850894633, model__min_child_samples=800, model__n_estimators=310, model__num_leaves=63, model__reg_lambda=2.555243364785721, model__subsample=0.6028265220878869, select__k=all;, score=0.262 total time=  15.3s
+[CV 2/5] END model__colsample_bytree=0.5061695553391381, model__learning_rate=0.016362239850894633, model__min_child_samples=800, model__n_estimators=310, model__num_leaves=63, model__reg_lambda=2.555243364785721, model__subsample=0.6028265220878869, select__k=all;, score=0.188 total time=  15.1s
+[CV 3/5] END model__colsample_bytree=0.5061695553391381, model__learning_rate=0.016362239850894633, model__min_child_samples=800, model__n_estimators=310, model__num_leaves=63, model__reg_lambda=2.555243364785721, model__subsample=0.6028265220878869, select__k=all;, score=0.272 total time=  16.5s
+[CV 4/5] END model__colsample_bytree=0.5061695553391381, model__learning_rate=0.016362239850894633, model__min_child_samples=800, model__n_estimators=310, model__num_leaves=63, model__reg_lambda=2.555243364785721, model__subsample=0.6028265220878869, select__k=all;, score=0.226 total time=  16.1s
+[CV 5/5] END model__colsample_bytree=0.5061695553391381, model__learning_rate=0.016362239850894633, model__min_child_samples=800, model__n_estimators=310, model__num_leaves=63, model__reg_lambda=2.555243364785721, model__subsample=0.6028265220878869, select__k=all;, score=0.294 total time=  16.1s
+[CV 1/5] END model__colsample_bytree=0.5456145700990209, model__learning_rate=0.05243180891902853, model__min_child_samples=100, model__n_estimators=625, model__num_leaves=63, model__reg_lambda=0.6966418981413739, model__subsample=0.7824279936868144, select__k=60;, score=0.219 total time=  17.2s
+[CV 2/5] END model__colsample_bytree=0.5456145700990209, model__learning_rate=0.05243180891902853, model__min_child_samples=100, model__n_estimators=625, model__num_leaves=63, model__reg_lambda=0.6966418981413739, model__subsample=0.7824279936868144, select__k=60;, score=0.184 total time=  16.7s
+[CV 3/5] END model__colsample_bytree=0.5456145700990209, model__learning_rate=0.05243180891902853, model__min_child_samples=100, model__n_estimators=625, model__num_leaves=63, model__reg_lambda=0.6966418981413739, model__subsample=0.7824279936868144, select__k=60;, score=0.250 total time=  16.7s
+[CV 4/5] END model__colsample_bytree=0.5456145700990209, model__learning_rate=0.05243180891902853, model__min_child_samples=100, model__n_estimators=625, model__num_leaves=63, model__reg_lambda=0.6966418981413739, model__subsample=0.7824279936868144, select__k=60;, score=0.195 total time=  17.4s
+[CV 5/5] END model__colsample_bytree=0.5456145700990209, model__learning_rate=0.05243180891902853, model__min_child_samples=100, model__n_estimators=625, model__num_leaves=63, model__reg_lambda=0.6966418981413739, model__subsample=0.7824279936868144, select__k=60;, score=0.214 total time=  18.1s
+[CV 1/5] END model__colsample_bytree=0.7091930046665437, model__learning_rate=0.028171515121115074, model__min_child_samples=400, model__n_estimators=654, model__num_leaves=31, model__reg_lambda=9.522449329415009, model__subsample=0.8721230154351118, select__k=all;, score=0.275 total time=  17.1s
+[CV 2/5] END model__colsample_bytree=0.7091930046665437, model__learning_rate=0.028171515121115074, model__min_child_samples=400, model__n_estimators=654, model__num_leaves=31, model__reg_lambda=9.522449329415009, model__subsample=0.8721230154351118, select__k=all;, score=0.189 total time=  17.6s
+[CV 3/5] END model__colsample_bytree=0.7091930046665437, model__learning_rate=0.028171515121115074, model__min_child_samples=400, model__n_estimators=654, model__num_leaves=31, model__reg_lambda=9.522449329415009, model__subsample=0.8721230154351118, select__k=all;, score=0.266 total time=  18.1s
+[CV 4/5] END model__colsample_bytree=0.7091930046665437, model__learning_rate=0.028171515121115074, model__min_child_samples=400, model__n_estimators=654, model__num_leaves=31, model__reg_lambda=9.522449329415009, model__subsample=0.8721230154351118, select__k=all;, score=0.228 total time=  19.4s
+[CV 5/5] END model__colsample_bytree=0.7091930046665437, model__learning_rate=0.028171515121115074, model__min_child_samples=400, model__n_estimators=654, model__num_leaves=31, model__reg_lambda=9.522449329415009, model__subsample=0.8721230154351118, select__k=all;, score=0.280 total time=  20.0s
+[CV 1/5] END model__colsample_bytree=0.4325257964926398, model__learning_rate=0.13060986669773664, model__min_child_samples=400, model__n_estimators=163, model__num_leaves=15, model__reg_lambda=0.7706460081641807, model__subsample=0.6063865008880857, select__k=80;, score=0.253 total time=  14.1s
+[CV 2/5] END model__colsample_bytree=0.4325257964926398, model__learning_rate=0.13060986669773664, model__min_child_samples=400, model__n_estimators=163, model__num_leaves=15, model__reg_lambda=0.7706460081641807, model__subsample=0.6063865008880857, select__k=80;, score=0.183 total time=  14.1s
+[CV 3/5] END model__colsample_bytree=0.4325257964926398, model__learning_rate=0.13060986669773664, model__min_child_samples=400, model__n_estimators=163, model__num_leaves=15, model__reg_lambda=0.7706460081641807, model__subsample=0.6063865008880857, select__k=80;, score=0.251 total time=  14.2s
+[CV 4/5] END model__colsample_bytree=0.4325257964926398, model__learning_rate=0.13060986669773664, model__min_child_samples=400, model__n_estimators=163, model__num_leaves=15, model__reg_lambda=0.7706460081641807, model__subsample=0.6063865008880857, select__k=80;, score=0.210 total time=  15.0s
+[CV 5/5] END model__colsample_bytree=0.4325257964926398, model__learning_rate=0.13060986669773664, model__min_child_samples=400, model__n_estimators=163, model__num_leaves=15, model__reg_lambda=0.7706460081641807, model__subsample=0.6063865008880857, select__k=80;, score=0.262 total time=  13.9s
+[CV 1/5] END model__colsample_bytree=0.7421165132560785, model__learning_rate=0.03293513898890987, model__min_child_samples=400, model__n_estimators=658, model__num_leaves=63, model__reg_lambda=0.11998556988857204, model__subsample=0.9637281608315128, select__k=40;, score=0.166 total time=  17.2s
+[CV 2/5] END model__colsample_bytree=0.7421165132560785, model__learning_rate=0.03293513898890987, model__min_child_samples=400, model__n_estimators=658, model__num_leaves=63, model__reg_lambda=0.11998556988857204, model__subsample=0.9637281608315128, select__k=40;, score=0.156 total time=  17.1s
+[CV 3/5] END model__colsample_bytree=0.7421165132560785, model__learning_rate=0.03293513898890987, model__min_child_samples=400, model__n_estimators=658, model__num_leaves=63, model__reg_lambda=0.11998556988857204, model__subsample=0.9637281608315128, select__k=40;, score=0.189 total time=  18.2s
+[CV 4/5] END model__colsample_bytree=0.7421165132560785, model__learning_rate=0.03293513898890987, model__min_child_samples=400, model__n_estimators=658, model__num_leaves=63, model__reg_lambda=0.11998556988857204, model__subsample=0.9637281608315128, select__k=40;, score=0.123 total time=  17.5s
+[CV 5/5] END model__colsample_bytree=0.7421165132560785, model__learning_rate=0.03293513898890987, model__min_child_samples=400, model__n_estimators=658, model__num_leaves=63, model__reg_lambda=0.11998556988857204, model__subsample=0.9637281608315128, select__k=40;, score=0.160 total time=  18.5s
+[CV 1/5] END model__colsample_bytree=0.4911180438940312, model__learning_rate=0.07733461932864176, model__min_child_samples=100, model__n_estimators=626, model__num_leaves=31, model__reg_lambda=8.672065136714929, model__subsample=0.7799016533479063, select__k=80;, score=0.260 total time=  16.4s
+[CV 2/5] END model__colsample_bytree=0.4911180438940312, model__learning_rate=0.07733461932864176, model__min_child_samples=100, model__n_estimators=626, model__num_leaves=31, model__reg_lambda=8.672065136714929, model__subsample=0.7799016533479063, select__k=80;, score=0.191 total time=  16.0s
+[CV 3/5] END model__colsample_bytree=0.4911180438940312, model__learning_rate=0.07733461932864176, model__min_child_samples=100, model__n_estimators=626, model__num_leaves=31, model__reg_lambda=8.672065136714929, model__subsample=0.7799016533479063, select__k=80;, score=0.254 total time=  16.8s
+[CV 4/5] END model__colsample_bytree=0.4911180438940312, model__learning_rate=0.07733461932864176, model__min_child_samples=100, model__n_estimators=626, model__num_leaves=31, model__reg_lambda=8.672065136714929, model__subsample=0.7799016533479063, select__k=80;, score=0.212 total time=  16.3s
+[CV 5/5] END model__colsample_bytree=0.4911180438940312, model__learning_rate=0.07733461932864176, model__min_child_samples=100, model__n_estimators=626, model__num_leaves=31, model__reg_lambda=8.672065136714929, model__subsample=0.7799016533479063, select__k=80;, score=0.251 total time=  17.4s
+[CV 1/5] END model__colsample_bytree=0.8474136752138244, model__learning_rate=0.05048762470240494, model__min_child_samples=400, model__n_estimators=445, model__num_leaves=7, model__reg_lambda=0.7840758945457351, model__subsample=0.7085396127095583, select__k=all;, score=0.267 total time=  14.7s
+[CV 2/5] END model__colsample_bytree=0.8474136752138244, model__learning_rate=0.05048762470240494, model__min_child_samples=400, model__n_estimators=445, model__num_leaves=7, model__reg_lambda=0.7840758945457351, model__subsample=0.7085396127095583, select__k=all;, score=0.180 total time=  14.4s
+[CV 3/5] END model__colsample_bytree=0.8474136752138244, model__learning_rate=0.05048762470240494, model__min_child_samples=400, model__n_estimators=445, model__num_leaves=7, model__reg_lambda=0.7840758945457351, model__subsample=0.7085396127095583, select__k=all;, score=0.282 total time=  15.3s
+[CV 4/5] END model__colsample_bytree=0.8474136752138244, model__learning_rate=0.05048762470240494, model__min_child_samples=400, model__n_estimators=445, model__num_leaves=7, model__reg_lambda=0.7840758945457351, model__subsample=0.7085396127095583, select__k=all;, score=0.231 total time=  14.5s
+[CV 5/5] END model__colsample_bytree=0.8474136752138244, model__learning_rate=0.05048762470240494, model__min_child_samples=400, model__n_estimators=445, model__num_leaves=7, model__reg_lambda=0.7840758945457351, model__subsample=0.7085396127095583, select__k=all;, score=0.283 total time=  15.5s
+[CV 1/5] END model__colsample_bytree=0.6933755828319241, model__learning_rate=0.13653007526204808, model__min_child_samples=400, model__n_estimators=529, model__num_leaves=7, model__reg_lambda=0.2109943708194116, model__subsample=0.9208787923016158, select__k=all;, score=0.270 total time=  13.9s
+[CV 2/5] END model__colsample_bytree=0.6933755828319241, model__learning_rate=0.13653007526204808, model__min_child_samples=400, model__n_estimators=529, model__num_leaves=7, model__reg_lambda=0.2109943708194116, model__subsample=0.9208787923016158, select__k=all;, score=0.178 total time=  15.1s
+[CV 3/5] END model__colsample_bytree=0.6933755828319241, model__learning_rate=0.13653007526204808, model__min_child_samples=400, model__n_estimators=529, model__num_leaves=7, model__reg_lambda=0.2109943708194116, model__subsample=0.9208787923016158, select__k=all;, score=0.270 total time=  15.1s
+[CV 4/5] END model__colsample_bytree=0.6933755828319241, model__learning_rate=0.13653007526204808, model__min_child_samples=400, model__n_estimators=529, model__num_leaves=7, model__reg_lambda=0.2109943708194116, model__subsample=0.9208787923016158, select__k=all;, score=0.223 total time=  15.2s
+[CV 5/5] END model__colsample_bytree=0.6933755828319241, model__learning_rate=0.13653007526204808, model__min_child_samples=400, model__n_estimators=529, model__num_leaves=7, model__reg_lambda=0.2109943708194116, model__subsample=0.9208787923016158, select__k=all;, score=0.257 total time=  15.9s
+  lgbm    (weight) best CV PR-AUC 0.2486 ± 0.0392  [13.5 min]  {'model__colsample_bytree': 0.8474136752138244, 'model__learning_rate': 0.05048762470240494, 'model__min_child_samples': 400, 'model__n_estimators': 445, 'model__num_leaves': 7, 'model__reg_lambda': 0.7840758945457351, 'model__subsample': 0.7085396127095583, 'select__k': 'all'}
+Fitting 5 folds for each of 10 candidates, totalling 50 fits
+[CV 1/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__max_depth=4, model__min_child_weight=200, model__n_estimators=170, model__reg_lambda=0.22856175997064762, model__subsample=0.662397808134481, select__k=60;, score=0.213 total time=  15.2s
+[CV 2/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__max_depth=4, model__min_child_weight=200, model__n_estimators=170, model__reg_lambda=0.22856175997064762, model__subsample=0.662397808134481, select__k=60;, score=0.184 total time=  13.4s
+[CV 3/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__max_depth=4, model__min_child_weight=200, model__n_estimators=170, model__reg_lambda=0.22856175997064762, model__subsample=0.662397808134481, select__k=60;, score=0.230 total time=  14.4s
+[CV 4/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__max_depth=4, model__min_child_weight=200, model__n_estimators=170, model__reg_lambda=0.22856175997064762, model__subsample=0.662397808134481, select__k=60;, score=0.210 total time=  13.8s
+[CV 5/5] END model__colsample_bytree=0.5872700594236813, model__learning_rate=0.13125830316209655, model__max_depth=4, model__min_child_weight=200, model__n_estimators=170, model__reg_lambda=0.22856175997064762, model__subsample=0.662397808134481, select__k=60;, score=0.235 total time=  14.1s
+[CV 1/5] END model__colsample_bytree=0.6296244459829337, model__learning_rate=0.024687196884718522, model__max_depth=4, model__min_child_weight=200, model__n_estimators=493, model__reg_lambda=8.23143373099555, model__subsample=0.6849356442713105, select__k=40;, score=0.153 total time=  15.4s
+[CV 2/5] END model__colsample_bytree=0.6296244459829337, model__learning_rate=0.024687196884718522, model__max_depth=4, model__min_child_weight=200, model__n_estimators=493, model__reg_lambda=8.23143373099555, model__subsample=0.6849356442713105, select__k=40;, score=0.147 total time=  16.5s
+[CV 3/5] END model__colsample_bytree=0.6296244459829337, model__learning_rate=0.024687196884718522, model__max_depth=4, model__min_child_weight=200, model__n_estimators=493, model__reg_lambda=8.23143373099555, model__subsample=0.6849356442713105, select__k=40;, score=0.195 total time=  15.9s
+[CV 4/5] END model__colsample_bytree=0.6296244459829337, model__learning_rate=0.024687196884718522, model__max_depth=4, model__min_child_weight=200, model__n_estimators=493, model__reg_lambda=8.23143373099555, model__subsample=0.6849356442713105, select__k=40;, score=0.130 total time=  17.6s
+[CV 5/5] END model__colsample_bytree=0.6296244459829337, model__learning_rate=0.024687196884718522, model__max_depth=4, model__min_child_weight=200, model__n_estimators=493, model__reg_lambda=8.23143373099555, model__subsample=0.6849356442713105, select__k=40;, score=0.167 total time=  20.2s
+[CV 1/5] END model__colsample_bytree=0.8961057796456088, model__learning_rate=0.053237126490680874, model__max_depth=3, model__min_child_weight=200, model__n_estimators=710, model__reg_lambda=1.6125835833455526, model__subsample=0.7599443886861021, select__k=40;, score=0.154 total time=  19.1s
+[CV 2/5] END model__colsample_bytree=0.8961057796456088, model__learning_rate=0.053237126490680874, model__max_depth=3, model__min_child_weight=200, model__n_estimators=710, model__reg_lambda=1.6125835833455526, model__subsample=0.7599443886861021, select__k=40;, score=0.152 total time=  23.6s
+[CV 3/5] END model__colsample_bytree=0.8961057796456088, model__learning_rate=0.053237126490680874, model__max_depth=3, model__min_child_weight=200, model__n_estimators=710, model__reg_lambda=1.6125835833455526, model__subsample=0.7599443886861021, select__k=40;, score=0.190 total time=  23.7s
+[CV 4/5] END model__colsample_bytree=0.8961057796456088, model__learning_rate=0.053237126490680874, model__max_depth=3, model__min_child_weight=200, model__n_estimators=710, model__reg_lambda=1.6125835833455526, model__subsample=0.7599443886861021, select__k=40;, score=0.128 total time=  21.4s
+[CV 5/5] END model__colsample_bytree=0.8961057796456088, model__learning_rate=0.053237126490680874, model__max_depth=3, model__min_child_weight=200, model__n_estimators=710, model__reg_lambda=1.6125835833455526, model__subsample=0.7599443886861021, select__k=40;, score=0.170 total time=  20.8s
+[CV 1/5] END model__colsample_bytree=0.5460723242676091, model__learning_rate=0.026969628335735185, model__max_depth=4, model__min_child_weight=100, model__n_estimators=716, model__reg_lambda=18.299691185623892, model__subsample=0.786705157299192, select__k=all;, score=0.268 total time=  23.8s
+[CV 2/5] END model__colsample_bytree=0.5460723242676091, model__learning_rate=0.026969628335735185, model__max_depth=4, model__min_child_weight=100, model__n_estimators=716, model__reg_lambda=18.299691185623892, model__subsample=0.786705157299192, select__k=all;, score=0.187 total time=  24.1s
+[CV 3/5] END model__colsample_bytree=0.5460723242676091, model__learning_rate=0.026969628335735185, model__max_depth=4, model__min_child_weight=100, model__n_estimators=716, model__reg_lambda=18.299691185623892, model__subsample=0.786705157299192, select__k=all;, score=0.271 total time=  24.9s
+[CV 4/5] END model__colsample_bytree=0.5460723242676091, model__learning_rate=0.026969628335735185, model__max_depth=4, model__min_child_weight=100, model__n_estimators=716, model__reg_lambda=18.299691185623892, model__subsample=0.786705157299192, select__k=all;, score=0.240 total time=  24.9s
+[CV 5/5] END model__colsample_bytree=0.5460723242676091, model__learning_rate=0.026969628335735185, model__max_depth=4, model__min_child_weight=100, model__n_estimators=716, model__reg_lambda=18.299691185623892, model__subsample=0.786705157299192, select__k=all;, score=0.283 total time=  25.3s
+[CV 1/5] END model__colsample_bytree=0.7037724259507192, model__learning_rate=0.015869086642715014, model__max_depth=3, model__min_child_weight=100, model__n_estimators=750, model__reg_lambda=16.670486450654682, model__subsample=0.9233589392465844, select__k=all;, score=0.260 total time=  19.4s
+[CV 2/5] END model__colsample_bytree=0.7037724259507192, model__learning_rate=0.015869086642715014, model__max_depth=3, model__min_child_weight=100, model__n_estimators=750, model__reg_lambda=16.670486450654682, model__subsample=0.9233589392465844, select__k=all;, score=0.184 total time=  17.7s
+[CV 3/5] END model__colsample_bytree=0.7037724259507192, model__learning_rate=0.015869086642715014, model__max_depth=3, model__min_child_weight=100, model__n_estimators=750, model__reg_lambda=16.670486450654682, model__subsample=0.9233589392465844, select__k=all;, score=0.282 total time=  18.3s
+[CV 4/5] END model__colsample_bytree=0.7037724259507192, model__learning_rate=0.015869086642715014, model__max_depth=3, model__min_child_weight=100, model__n_estimators=750, model__reg_lambda=16.670486450654682, model__subsample=0.9233589392465844, select__k=all;, score=0.238 total time=  18.8s
+[CV 5/5] END model__colsample_bytree=0.7037724259507192, model__learning_rate=0.015869086642715014, model__max_depth=3, model__min_child_weight=100, model__n_estimators=750, model__reg_lambda=16.670486450654682, model__subsample=0.9233589392465844, select__k=all;, score=0.287 total time=  18.6s
+[CV 1/5] END model__colsample_bytree=0.4079831261101071, model__learning_rate=0.018687543219611576, model__max_depth=5, model__min_child_weight=100, model__n_estimators=604, model__reg_lambda=2.5329149469667542, model__subsample=0.9332779646944658, select__k=60;, score=0.234 total time=  16.0s
+[CV 2/5] END model__colsample_bytree=0.4079831261101071, model__learning_rate=0.018687543219611576, model__max_depth=5, model__min_child_weight=100, model__n_estimators=604, model__reg_lambda=2.5329149469667542, model__subsample=0.9332779646944658, select__k=60;, score=0.179 total time= 1.3min
+[CV 3/5] END model__colsample_bytree=0.4079831261101071, model__learning_rate=0.018687543219611576, model__max_depth=5, model__min_child_weight=100, model__n_estimators=604, model__reg_lambda=2.5329149469667542, model__subsample=0.9332779646944658, select__k=60;, score=0.264 total time=  16.7s
+[CV 4/5] END model__colsample_bytree=0.4079831261101071, model__learning_rate=0.018687543219611576, model__max_depth=5, model__min_child_weight=100, model__n_estimators=604, model__reg_lambda=2.5329149469667542, model__subsample=0.9332779646944658, select__k=60;, score=0.208 total time=  16.8s
+[CV 5/5] END model__colsample_bytree=0.4079831261101071, model__learning_rate=0.018687543219611576, model__max_depth=5, model__min_child_weight=100, model__n_estimators=604, model__reg_lambda=2.5329149469667542, model__subsample=0.9332779646944658, select__k=60;, score=0.254 total time=  16.9s
+[CV 1/5] END model__colsample_bytree=0.8546602010393911, model__learning_rate=0.020153425505297702, model__max_depth=5, model__min_child_weight=20, model__n_estimators=539, model__reg_lambda=0.3009400602664795, model__subsample=0.8270801311279966, select__k=all;, score=0.253 total time=  17.0s
+[CV 2/5] END model__colsample_bytree=0.8546602010393911, model__learning_rate=0.020153425505297702, model__max_depth=5, model__min_child_weight=20, model__n_estimators=539, model__reg_lambda=0.3009400602664795, model__subsample=0.8270801311279966, select__k=all;, score=0.189 total time=  17.4s
+[CV 3/5] END model__colsample_bytree=0.8546602010393911, model__learning_rate=0.020153425505297702, model__max_depth=5, model__min_child_weight=20, model__n_estimators=539, model__reg_lambda=0.3009400602664795, model__subsample=0.8270801311279966, select__k=all;, score=0.272 total time=  18.3s
+[CV 4/5] END model__colsample_bytree=0.8546602010393911, model__learning_rate=0.020153425505297702, model__max_depth=5, model__min_child_weight=20, model__n_estimators=539, model__reg_lambda=0.3009400602664795, model__subsample=0.8270801311279966, select__k=all;, score=0.237 total time=  18.2s
+[CV 5/5] END model__colsample_bytree=0.8546602010393911, model__learning_rate=0.020153425505297702, model__max_depth=5, model__min_child_weight=20, model__n_estimators=539, model__reg_lambda=0.3009400602664795, model__subsample=0.8270801311279966, select__k=all;, score=0.271 total time=  18.6s
+[CV 1/5] END model__colsample_bytree=0.8847923138822793, model__learning_rate=0.08158812228791566, model__max_depth=3, model__min_child_weight=20, model__n_estimators=419, model__reg_lambda=4.714923790989556, model__subsample=0.7306163075223342, select__k=80;, score=0.246 total time=  15.4s
+[CV 2/5] END model__colsample_bytree=0.8847923138822793, model__learning_rate=0.08158812228791566, model__max_depth=3, model__min_child_weight=20, model__n_estimators=419, model__reg_lambda=4.714923790989556, model__subsample=0.7306163075223342, select__k=80;, score=0.184 total time=  15.0s
+[CV 3/5] END model__colsample_bytree=0.8847923138822793, model__learning_rate=0.08158812228791566, model__max_depth=3, model__min_child_weight=20, model__n_estimators=419, model__reg_lambda=4.714923790989556, model__subsample=0.7306163075223342, select__k=80;, score=0.272 total time=  15.7s
+[CV 4/5] END model__colsample_bytree=0.8847923138822793, model__learning_rate=0.08158812228791566, model__max_depth=3, model__min_child_weight=20, model__n_estimators=419, model__reg_lambda=4.714923790989556, model__subsample=0.7306163075223342, select__k=80;, score=0.228 total time=  15.1s
+[CV 5/5] END model__colsample_bytree=0.8847923138822793, model__learning_rate=0.08158812228791566, model__max_depth=3, model__min_child_weight=20, model__n_estimators=419, model__reg_lambda=4.714923790989556, model__subsample=0.7306163075223342, select__k=80;, score=0.268 total time=  15.9s
+[CV 1/5] END model__colsample_bytree=0.4979914312095726, model__learning_rate=0.011302939920362371, model__max_depth=6, model__min_child_weight=200, model__n_estimators=487, model__reg_lambda=1.7452103706462812, model__subsample=0.8347004662655393, select__k=all;, score=0.252 total time=  17.1s
+[CV 2/5] END model__colsample_bytree=0.4979914312095726, model__learning_rate=0.011302939920362371, model__max_depth=6, model__min_child_weight=200, model__n_estimators=487, model__reg_lambda=1.7452103706462812, model__subsample=0.8347004662655393, select__k=all;, score=0.187 total time=  17.5s
+[CV 3/5] END model__colsample_bytree=0.4979914312095726, model__learning_rate=0.011302939920362371, model__max_depth=6, model__min_child_weight=200, model__n_estimators=487, model__reg_lambda=1.7452103706462812, model__subsample=0.8347004662655393, select__k=all;, score=0.271 total time=  17.5s
+[CV 4/5] END model__colsample_bytree=0.4979914312095726, model__learning_rate=0.011302939920362371, model__max_depth=6, model__min_child_weight=200, model__n_estimators=487, model__reg_lambda=1.7452103706462812, model__subsample=0.8347004662655393, select__k=all;, score=0.231 total time=  19.7s
+[CV 5/5] END model__colsample_bytree=0.4979914312095726, model__learning_rate=0.011302939920362371, model__max_depth=6, model__min_child_weight=200, model__n_estimators=487, model__reg_lambda=1.7452103706462812, model__subsample=0.8347004662655393, select__k=all;, score=0.284 total time=  23.5s
+[CV 1/5] END model__colsample_bytree=0.5404672548436904, model__learning_rate=0.043477055106943, model__max_depth=2, model__min_child_weight=200, model__n_estimators=164, model__reg_lambda=0.24004031282525784, model__subsample=0.6062545626964776, select__k=all;, score=0.237 total time=  13.9s
+[CV 2/5] END model__colsample_bytree=0.5404672548436904, model__learning_rate=0.043477055106943, model__max_depth=2, model__min_child_weight=200, model__n_estimators=164, model__reg_lambda=0.24004031282525784, model__subsample=0.6062545626964776, select__k=all;, score=0.184 total time=  13.6s
+[CV 3/5] END model__colsample_bytree=0.5404672548436904, model__learning_rate=0.043477055106943, model__max_depth=2, model__min_child_weight=200, model__n_estimators=164, model__reg_lambda=0.24004031282525784, model__subsample=0.6062545626964776, select__k=all;, score=0.273 total time=  14.3s
+[CV 4/5] END model__colsample_bytree=0.5404672548436904, model__learning_rate=0.043477055106943, model__max_depth=2, model__min_child_weight=200, model__n_estimators=164, model__reg_lambda=0.24004031282525784, model__subsample=0.6062545626964776, select__k=all;, score=0.228 total time=  14.8s
+[CV 5/5] END model__colsample_bytree=0.5404672548436904, model__learning_rate=0.043477055106943, model__max_depth=2, model__min_child_weight=200, model__n_estimators=164, model__reg_lambda=0.24004031282525784, model__subsample=0.6062545626964776, select__k=all;, score=0.280 total time=  15.1s
+  xgb     (none) best CV PR-AUC 0.2500 ± 0.0375  [16.1 min]  {'model__colsample_bytree': 0.7037724259507192, 'model__learning_rate': 0.015869086642715014, 'model__max_depth': 3, 'model__min_child_weight': 100, 'model__n_estimators': 750, 'model__reg_lambda': 16.670486450654682, 'model__subsample': 0.9233589392465844, 'select__k': 'all'}
+Fitting 5 folds for each of 10 candidates, totalling 50 fits
+[CV 1/5] END model__max_depth=10, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=80;, score=0.254 total time= 1.1min
+[CV 2/5] END model__max_depth=10, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=80;, score=0.187 total time= 1.1min
+[CV 3/5] END model__max_depth=10, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=80;, score=0.275 total time= 1.2min
+[CV 4/5] END model__max_depth=10, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=80;, score=0.221 total time= 1.3min
+[CV 5/5] END model__max_depth=10, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=80;, score=0.277 total time= 2.3min
+[CV 1/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=200, select__k=all;, score=0.260 total time= 2.4min
+[CV 2/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=200, select__k=all;, score=0.183 total time= 2.5min
+[CV 3/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=200, select__k=all;, score=0.273 total time= 2.8min
+[CV 4/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=200, select__k=all;, score=0.216 total time= 2.8min
+[CV 5/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=200, select__k=all;, score=0.286 total time= 3.1min
+[CV 1/5] END model__max_depth=10, model__max_features=0.35, model__min_samples_leaf=50, model__n_estimators=300, select__k=all;, score=0.250 total time= 4.3min
+[CV 2/5] END model__max_depth=10, model__max_features=0.35, model__min_samples_leaf=50, model__n_estimators=300, select__k=all;, score=0.188 total time= 4.4min
+[CV 3/5] END model__max_depth=10, model__max_features=0.35, model__min_samples_leaf=50, model__n_estimators=300, select__k=all;, score=0.274 total time= 4.9min
+[CV 4/5] END model__max_depth=10, model__max_features=0.35, model__min_samples_leaf=50, model__n_estimators=300, select__k=all;, score=0.222 total time= 5.0min
+[CV 5/5] END model__max_depth=10, model__max_features=0.35, model__min_samples_leaf=50, model__n_estimators=300, select__k=all;, score=0.282 total time= 5.3min
+[CV 1/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.157 total time= 1.3min
+[CV 2/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.141 total time= 1.3min
+[CV 3/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.203 total time= 1.7min
+[CV 4/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.126 total time= 1.7min
+[CV 5/5] END model__max_depth=16, model__max_features=0.2, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.165 total time= 1.8min
+[CV 1/5] END model__max_depth=16, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.267 total time= 1.3min
+[CV 2/5] END model__max_depth=16, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.191 total time= 1.4min
+[CV 3/5] END model__max_depth=16, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.288 total time= 1.5min
+[CV 4/5] END model__max_depth=16, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.214 total time= 1.6min
+[CV 5/5] END model__max_depth=16, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.277 total time= 1.6min
+[CV 1/5] END model__max_depth=16, model__max_features=0.35, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.240 total time= 3.2min
+[CV 2/5] END model__max_depth=16, model__max_features=0.35, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.183 total time= 3.3min
+[CV 3/5] END model__max_depth=16, model__max_features=0.35, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.270 total time= 1.8min
+[CV 4/5] END model__max_depth=16, model__max_features=0.35, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.215 total time= 1.4min
+[CV 5/5] END model__max_depth=16, model__max_features=0.35, model__min_samples_leaf=100, model__n_estimators=200, select__k=80;, score=0.269 total time= 1.4min
+[CV 1/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.169 total time=  23.6s
+[CV 2/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.136 total time=  25.1s
+[CV 3/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.207 total time=  35.3s
+[CV 4/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.124 total time= 1.3min
+[CV 5/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=300, select__k=40;, score=0.160 total time= 1.4min
+[CV 1/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=60;, score=0.225 total time= 1.0min
+[CV 2/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=60;, score=0.173 total time= 1.2min
+[CV 3/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=60;, score=0.256 total time= 1.2min
+[CV 4/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=60;, score=0.204 total time= 1.3min
+[CV 5/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=60;, score=0.237 total time= 1.3min
+[CV 1/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=all;, score=0.264 total time= 1.2min
+[CV 2/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=all;, score=0.183 total time=  58.0s
+[CV 3/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=all;, score=0.293 total time=  27.5s
+[CV 4/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=all;, score=0.211 total time=  27.9s
+[CV 5/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=100, model__n_estimators=200, select__k=all;, score=0.286 total time=  29.6s
+[CV 1/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=200, select__k=80;, score=0.264 total time=  24.1s
+[CV 2/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=200, select__k=80;, score=0.186 total time=  25.6s
+[CV 3/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=200, select__k=80;, score=0.278 total time=  26.9s
+[CV 4/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=200, select__k=80;, score=0.212 total time= 1.3min
+[CV 5/5] END model__max_depth=10, model__max_features=sqrt, model__min_samples_leaf=50, model__n_estimators=200, select__k=80;, score=0.278 total time= 1.3min
+  rf      (weight) best CV PR-AUC 0.2474 ± 0.0380  [88.3 min]  {'select__k': 80, 'model__n_estimators': 200, 'model__min_samples_leaf': 100, 'model__max_features': 'sqrt', 'model__max_depth': 16}
+   best model: xgb (none)
+               model imbalance  cv_pr_auc  cv_pr_auc_std
+                 xgb      none     0.2500         0.0375
+                lgbm    weight     0.2486         0.0392
+              logreg      none     0.2480         0.0374
+                  rf    weight     0.2474         0.0380
+  baseline: always_0         -     0.1501         0.0097
+baseline: vol_regime         -     0.1152         0.0106
+3. threshold (max F1 on fold 5, 2025-11-10 -> 2026-05-11): 0.124, F1 0.343
+4. forward test
+                       model  pr_auc  brier     f1  recall  pos_rate      n
+                  xgb (none)  0.4196 0.1312 0.3561  0.8297    0.1777 3900.0
+          baseline: always_0  0.1777 0.1777 0.0000  0.0000       NaN    NaN
+        baseline: vol_regime  0.1272    NaN 0.0561  0.0491       NaN    NaN
+logreg (none) [not selected]  0.3413 0.1376    NaN     NaN    0.1777 3900.0
+lgbm (weight) [not selected]  0.4183 0.2157    NaN     NaN    0.1777 3900.0
+  rf (weight) [not selected]  0.4055 0.2111    NaN     NaN    0.1777 3900.0
+5a. ablation tension
+        variant  cv_pr_auc                                 cv_folds  fwd_pr_auc  fwd_brier     fwd_diff_ci95
+   with tension     0.2500 [0.2596, 0.1837, 0.2817, 0.2379, 0.2871]      0.4196     0.1312 [-0.0040, 0.0064]
+without tension     0.2523  [0.2697, 0.183, 0.2836, 0.2368, 0.2882]      0.4185     0.1317                  
+5b. ablation hand labels
+                   variant  pr_auc_mean  pr_auc_std  brier_mean                    folds  pos_rate
+                no tension       0.2297      0.0093      0.1293 [0.2372, 0.2192, 0.2327]     0.157
+       GDELT + GPR tension       0.2395      0.0181      0.1291  [0.251, 0.2187, 0.2489]     0.157
+hand label (Tension_Level)       0.2274      0.0097      0.1295 [0.2315, 0.2163, 0.2342]     0.157
+6. top SHAP features
+           feature  mean_abs_shap          group
+         vol_ratio         0.2620      own asset
+            vol_20         0.2572      own asset
+        hl_range_5         0.0815      own asset
+       t_iran_usa7         0.0789        tension
+ category_Currency         0.0635    categorical
+            vol_60         0.0624      own asset
+          volume_z         0.0474      own asset
+            rsi_14         0.0442      own asset
+    mkt_ret5_wheat         0.0438 market context
+mkt_gold_oil_chg20         0.0383 market context
+     asset_USD/PKR         0.0342    categorical
+  mkt_ret5_s_p_500         0.0267 market context
+    days_since_big         0.0265      own asset
+t_days_since_spike         0.0258        tension
+mkt_brent_wti_z250         0.0244 market context
+   SHAP by category/group
+                  categorical  market context  own asset  tension  tension_share
+category                                                                        
+Agricultural           0.1266          0.3645     0.6987   0.1566         0.1163
+Currency               0.2807          0.3581     0.8598   0.1656         0.0995
+Energy                 0.1404          0.4111     1.2550   0.1538         0.0784
+Equity                 0.1460          0.3638     0.6216   0.1574         0.1221
+Industrial Metal       0.1250          0.3618     0.5932   0.1554         0.1258
+Precious Metal         0.1487          0.3846     0.7955   0.1536         0.1037
+   group permutation (PR-AUC drop)
+         group  pr_auc_drop_mean  pr_auc_drop_std
+     own asset            0.2419           0.0051
+market context           -0.0059           0.0033
+       tension           -0.0027           0.0004
+   categorical            0.0316           0.0064
+7. saved models/pipeline.joblib, models/pipeline_eval.joblib, models/metadata.json

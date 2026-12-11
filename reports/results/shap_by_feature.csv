@@ -1,0 +1,109 @@
+feature,mean_abs_shap,group
+vol_ratio,0.26200578,own asset
+vol_20,0.2572433,own asset
+hl_range_5,0.081541985,own asset
+t_iran_usa7,0.07893002,tension
+category_Currency,0.06348087,categorical
+vol_60,0.062446896,own asset
+volume_z,0.04740921,own asset
+rsi_14,0.044163182,own asset
+mkt_ret5_wheat,0.043814696,market context
+mkt_gold_oil_chg20,0.038336188,market context
+asset_USD/PKR,0.034234077,categorical
+mkt_ret5_s_p_500,0.026738042,market context
+days_since_big,0.026534323,own asset
+t_days_since_spike,0.025755826,tension
+mkt_brent_wti_z250,0.024407841,market context
+dist_ma50,0.023832405,own asset
+mkt_ret5_usd_rub,0.023799708,market context
+move_z_5,0.023712508,own asset
+mkt_ret5_platinum,0.02045328,market context
+mkt_ret5_usd_ils,0.020437451,market context
+mkt_ret5_copper,0.013994507,market context
+t_conflict_share7,0.013979784,tension
+category_Energy,0.013670229,categorical
+mkt_gold_silver_z250,0.012591164,market context
+gpr_act7,0.0112265,tension
+month_sin,0.011169614,categorical
+mkt_ret5_soybeans,0.010731039,market context
+t_iran_israel7,0.009726884,tension
+asset_USD/TRY,0.009103558,categorical
+mkt_brent_wti_chg20,0.00900667,market context
+mkt_crack_chg20,0.008151217,market context
+mkt_ret5_crude_oil_brent,0.008128601,market context
+mkt_gold_silver_chg20,0.007977001,market context
+asset_Palladium,0.0077691865,categorical
+mkt_ret5_usd_sar,0.007188151,market context
+mkt_ret5_usd_inr,0.007150617,market context
+t_z30,0.006946412,tension
+asset_USD/INR,0.006895119,categorical
+mkt_ret5_coffee,0.006048448,market context
+mkt_ret5_gold,0.0060176193,market context
+mkt_ret5_sugar,0.0056355307,market context
+t_level,0.0053795422,tension
+ret_20,0.005268631,own asset
+asset_Rice,0.005232682,categorical
+asset_USD/CNY,0.0051382906,categorical
+mkt_ret5_gbp_usd,0.005132013,market context
+mkt_ret5_silver,0.0049229823,market context
+mkt_ret5_heating_oil,0.004740109,market context
+mkt_ret5_natural_gas,0.004668429,market context
+mkt_gold_oil_z250,0.004613707,market context
+mkt_ret5_usd_cny,0.0045904554,market context
+mkt_bigmove_share,0.004189136,market context
+mkt_ret5_aluminum,0.004141076,market context
+mkt_crack_z250,0.0040446315,market context
+mkt_spx_vol20,0.0039958707,market context
+asset_S&P 500,0.0039003198,categorical
+category_Precious Metal,0.0037930731,categorical
+mkt_ret5_cotton,0.0037473103,market context
+mkt_ret5_usd_pkr,0.0036998875,market context
+mkt_ret5_gasoline_rbob,0.003585465,market context
+mkt_ret5_corn,0.0032819803,market context
+ret_1,0.0032749174,own asset
+asset_Natural Gas,0.00285717,categorical
+mkt_ret5_eur_usd,0.0024297552,market context
+month_cos,0.0021846362,categorical
+gpr_level7,0.0021764382,tension
+mkt_ret5_defense_etf,0.002124684,market context
+asset_Lithium ETF,0.0021081616,categorical
+mkt_ret5_rice,0.00206659,market context
+asset_Coffee,0.0019890699,categorical
+category_Industrial Metal,0.0018129353,categorical
+gpr_z30,0.0017827632,tension
+asset_Gold,0.0017735872,categorical
+mkt_ret5_usd_try,0.0017213039,market context
+t_tone7,0.0016224053,tension
+category_Agricultural,0.0015894804,categorical
+mkt_ret5_lithium_etf,0.0015413744,market context
+mkt_ret5_palladium,0.0014079631,market context
+t_chg7,0.00088416506,tension
+mkt_ret5_usd_aed,0.0008774939,market context
+mkt_ret5_usd_jpy,0.0006117346,market context
+category_Equity,0.00052633206,categorical
+ret_5,0.00036501393,own asset
+asset_Wheat,0.0002140033,categorical
+dow_3,4.2451597e-05,categorical
+asset_Copper,0.0,categorical
+t_available,0.0,tension
+asset_Aluminum,0.0,categorical
+asset_Crude Oil (WTI),0.0,categorical
+asset_Crude Oil (Brent),0.0,categorical
+asset_Cotton,0.0,categorical
+asset_Corn,0.0,categorical
+asset_Gasoline (RBOB),0.0,categorical
+asset_GBP/USD,0.0,categorical
+asset_EUR/USD,0.0,categorical
+asset_Defense ETF,0.0,categorical
+asset_Silver,0.0,categorical
+asset_Platinum,0.0,categorical
+asset_Heating Oil,0.0,categorical
+asset_Sugar,0.0,categorical
+asset_USD/JPY,0.0,categorical
+asset_USD/ILS,0.0,categorical
+asset_Soybeans,0.0,categorical
+asset_USD/RUB,0.0,categorical
+dow_2,0.0,categorical
+dow_1,0.0,categorical
+dow_0,0.0,categorical
+dow_4,0.0,categorical

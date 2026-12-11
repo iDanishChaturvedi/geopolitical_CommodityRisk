@@ -1,0 +1,21 @@
+# Pinned versions installed in the 'mini' environment (Python 3.11.3), 2026-12-10.
+# Install with:  python -m pip install -r requirements.txt
+imbalanced-learn==0.14.2
+ipykernel==7.4.0
+joblib==1.6.0
+jupyter==1.1.1
+lightgbm==4.7.0
+matplotlib==3.11.2
+nbformat==5.11.1
+numpy==2.4.6
+pandas==3.1.2
+plotly==7.2.0
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+seaborn==0.13.2
+shap==0.51.0
+streamlit==1.68.0
+xgboost==3.2.0
+yfinance==1.8.0
+xlrd==2.0.2

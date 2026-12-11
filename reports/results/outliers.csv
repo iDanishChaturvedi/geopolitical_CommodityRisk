@@ -1,0 +1,30 @@
+Date,asset,Close,ret,source,decision
+2020-04-20,Crude Oil (WTI),-37.630001068115234,-3.059660652724544,yahoo,"keep: real event, WTI May contract settled at -37.63 USD"
+2020-04-21,Crude Oil (WTI),10.010000228881836,-1.2660111598392576,yahoo,keep: real move (no one-day reversal)
+2020-04-22,Crude Oil (WTI),13.779999732971191,0.37662331847024166,yahoo,keep: real move (no one-day reversal)
+2020-04-30,Crude Oil (WTI),18.84000015258789,0.25099599121175853,yahoo,keep: real move (no one-day reversal)
+2020-03-23,Gasoline (RBOB),0.41179999709129333,-0.31978860338368087,yahoo,keep: real move (no one-day reversal)
+2020-04-22,Gasoline (RBOB),0.6384000182151794,0.25102888974051374,yahoo,keep: real move (no one-day reversal)
+2022-01-27,Natural Gas,6.264999866485596,0.4648117697281202,yahoo,keep: real move (no one-day reversal)
+2022-01-28,Natural Gas,4.638999938964844,-0.2595371048958809,yahoo,keep: real move (no one-day reversal)
+2024-04-29,Natural Gas,2.03,0.2577447335811647,provided_csv,keep: real move (no one-day reversal)
+2026-01-20,Natural Gas,3.907,0.2591040928134063,provided_csv,keep: real move (no one-day reversal)
+2026-01-26,Natural Gas,6.8,0.2890995260663507,provided_csv,keep: real move (no one-day reversal)
+2026-01-29,Natural Gas,3.918,-0.47479892761394105,provided_csv,keep: real move (no one-day reversal)
+2026-02-02,Natural Gas,3.237,-0.25654570509875974,provided_csv,keep: real move (no one-day reversal)
+2020-03-25,Palladium,2277.699951171875,0.2535497805018574,yahoo,keep: real move (no one-day reversal)
+2020-07-15,Rice,11.989999771118164,-0.2589617092106783,yahoo,keep: lasting level shift = Yahoo continuous contract rolls to new-crop month (not a data error)
+2026-01-30,Silver,78.29,-0.3134684356831554,provided_csv,keep: real move (no one-day reversal)
+2015-05-05,USD/PKR,10.0,-0.9017681758328069,yahoo,"fix: one-day spike that reverses -> set NaN, ffill"
+2015-05-06,USD/PKR,101.69999694824219,9.169999694824218,yahoo,fixed with previous day's spike
+2016-01-06,USD/RUB,0.7161999940872192,-0.9902054768641714,yahoo,"fix: one-day spike that reverses -> set NaN, ffill"
+2016-01-07,USD/RUB,74.59500122070312,103.15387019902559,yahoo,fixed with previous day's spike
+2022-03-01,USD/RUB,104.97350311279297,0.26077636723134745,yahoo,keep: real move (no one-day reversal)
+2022-03-08,USD/RUB,138.96510314941406,0.276723551497577,yahoo,keep: real move (no one-day reversal)
+2022-03-21,USD/RUB,132.0886993408203,0.28129502408635987,yahoo,fix: Close 132.0887 is a copy of 2022-03-14's Close and lies above this day's High (107.71)
+2022-06-13,USD/RUB,110.67410278320312,0.9093263605945492,yahoo,fix: stale quote 110.674103 (same value reappears 2022-07-18)
+2022-06-14,USD/RUB,57.71500015258789,-0.4785139549254406,yahoo,fixed with previous day's spike
+2022-07-18,USD/RUB,110.67410278320312,0.900310775988918,yahoo,"fix: one-day spike that reverses -> set NaN, ffill"
+2022-07-19,USD/RUB,57.71500015258789,-0.4785139549254406,yahoo,fixed with previous day's spike
+2023-03-16,USD/RUB,5.0,-0.9339628839485552,yahoo,"fix: one-day spike that reverses -> set NaN, ffill"
+2023-03-17,USD/RUB,76.46499633789062,14.292999267578125,yahoo,fixed with previous day's spike

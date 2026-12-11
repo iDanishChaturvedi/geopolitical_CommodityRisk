@@ -1,0 +1,102 @@
+# =====================================================================
+# config.yaml — single source of truth for dates, tickers and the target.
+# Every script reads this file via src/config.py; change values HERE,
+# never hard-code them elsewhere.
+# =====================================================================
+
+paths:
+  provided_csv: data/iran_usa_commodity_prices.csv   # never modified
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  models_dir: models
+  figures_dir: reports/figures
+  results_dir: reports/results
+
+# ---------------------------------------------------------------------
+# Time design (PLAN.md section 3)
+# ---------------------------------------------------------------------
+dates:
+  history_start: "2015-01-01"        # start of Yahoo history download
+  provided_start: "2024-01-01"       # first date of the provided CSV
+  provided_end: "2026-05-11"         # last date of the provided CSV = end of train+CV
+  forward_test_start: "2026-06-01"   # forward test runs once, never tuned on
+  purge_days: 5                      # gap between train and test (target looks 5 days ahead)
+
+# ---------------------------------------------------------------------
+# Target (PLAN.md section 1)
+# y = 1 if |5-day forward log return| > multiplier * (20-day rolling daily vol * sqrt(5))
+# The multiplier is checked in Phase 1 against an 8-25% positive rate.
+# ---------------------------------------------------------------------
+target:
+  horizon_days: 5
+  vol_window: 20
+  # FIXED in Phase 1 (2026-12-10) by src/target_check.py on Yahoo 2015 -> today:
+  #   1.25 -> pooled 21.8%, USD/TRY 31.7% (too high)
+  #   1.50 -> pooled 15.3%, 29/30 target assets in 8-25%; only USD/PKR 6.4%
+  #   1.75 -> pooled 10.7%, still USD/PKR outside
+  # Kept 1.5 for every asset (one rule keeps "big" comparable). USD/PKR stays a
+  # target: it is a managed currency (long flat spells, then jumps), so its rate
+  # is naturally low; it is reported separately in the per-asset results.
+  multiplier: 1.5
+  positive_rate_range: [0.08, 0.25]
+
+# ---------------------------------------------------------------------
+# Assets: 32 = the 33 in the provided CSV minus "USD/IRR (proxy)".
+#   name     -> clean display name used everywhere downstream
+#   csv_name -> name used in the provided CSV (for the Phase 4 mapping)
+#   target   -> false = used as a feature only (pegged currencies have
+#               near-zero volatility, so a "big move" target is meaningless)
+# Notes from the audit (PLAN.md section 2):
+#   * CSV "Zinc" actually holds ^GSPC  -> renamed "S&P 500"
+#   * CSV "USD/EUR" is EURUSD=X and "USD/GBP" is GBPUSD=X (quoted as
+#     USD per EUR/GBP)              -> renamed "EUR/USD", "GBP/USD"
+#   * CSV "USD/IRR (proxy)" is a copy of EURUSD=X -> dropped
+# ---------------------------------------------------------------------
+assets:
+  - {name: "Crude Oil (Brent)", csv_name: "Crude Oil (Brent)", ticker: "BZ=F",     category: "Energy",           target: true}
+  - {name: "Crude Oil (WTI)",   csv_name: "Crude Oil (WTI)",   ticker: "CL=F",     category: "Energy",           target: true}
+  - {name: "Natural Gas",       csv_name: "Natural Gas",       ticker: "NG=F",     category: "Energy",           target: true}
+  - {name: "Gasoline (RBOB)",   csv_name: "Gasoline (RBOB)",   ticker: "RB=F",     category: "Energy",           target: true}
+  - {name: "Heating Oil",       csv_name: "Heating Oil",       ticker: "HO=F",     category: "Energy",           target: true}
+  - {name: "Gold",              csv_name: "Gold",              ticker: "GC=F",     category: "Precious Metal",   target: true}
+  - {name: "Silver",            csv_name: "Silver",            ticker: "SI=F",     category: "Precious Metal",   target: true}
+  - {name: "Platinum",          csv_name: "Platinum",          ticker: "PL=F",     category: "Precious Metal",   target: true}
+  - {name: "Palladium",         csv_name: "Palladium",         ticker: "PA=F",     category: "Precious Metal",   target: true}
+  - {name: "Copper",            csv_name: "Copper",            ticker: "HG=F",     category: "Industrial Metal", target: true}
+  - {name: "Aluminum",          csv_name: "Aluminum",          ticker: "ALI=F",    category: "Industrial Metal", target: true}
+  - {name: "Wheat",             csv_name: "Wheat",             ticker: "ZW=F",     category: "Agricultural",     target: true}
+  - {name: "Corn",              csv_name: "Corn",              ticker: "ZC=F",     category: "Agricultural",     target: true}
+  - {name: "Soybeans",          csv_name: "Soybeans",          ticker: "ZS=F",     category: "Agricultural",     target: true}
+  - {name: "Rice",              csv_name: "Rice",              ticker: "ZR=F",     category: "Agricultural",     target: true}
+  - {name: "Coffee",            csv_name: "Coffee",            ticker: "KC=F",     category: "Agricultural",     target: true}
+  - {name: "Sugar",             csv_name: "Sugar",             ticker: "SB=F",     category: "Agricultural",     target: true}
+  - {name: "Cotton",            csv_name: "Cotton",            ticker: "CT=F",     category: "Agricultural",     target: true}
+  - {name: "Defense ETF",       csv_name: "Defense ETF",       ticker: "ITA",      category: "Equity",           target: true}
+  - {name: "Lithium ETF",       csv_name: "Lithium ETF",       ticker: "LIT",      category: "Equity",           target: true}
+  - {name: "S&P 500",           csv_name: "Zinc",              ticker: "^GSPC",    category: "Equity",           target: true}
+  - {name: "EUR/USD",           csv_name: "USD/EUR",           ticker: "EURUSD=X", category: "Currency",         target: true}
+  - {name: "GBP/USD",           csv_name: "USD/GBP",           ticker: "GBPUSD=X", category: "Currency",         target: true}
+  - {name: "USD/JPY",           csv_name: "USD/JPY",           ticker: "JPY=X",    category: "Currency",         target: true}
+  - {name: "USD/CNY",           csv_name: "USD/CNY",           ticker: "USDCNY=X", category: "Currency",         target: true}
+  - {name: "USD/INR",           csv_name: "USD/INR",           ticker: "USDINR=X", category: "Currency",         target: true}
+  - {name: "USD/PKR",           csv_name: "USD/PKR",           ticker: "USDPKR=X", category: "Currency",         target: true}
+  - {name: "USD/ILS",           csv_name: "USD/ILS",           ticker: "USDILS=X", category: "Currency",         target: true}
+  - {name: "USD/TRY",           csv_name: "USD/TRY",           ticker: "USDTRY=X", category: "Currency",         target: true}
+  - {name: "USD/RUB",           csv_name: "USD/RUB",           ticker: "USDRUB=X", category: "Currency",         target: true}
+  - {name: "USD/SAR",           csv_name: "USD/SAR",           ticker: "USDSAR=X", category: "Currency",         target: false}  # pegged
+  - {name: "USD/AED",           csv_name: "USD/AED",           ticker: "USDAED=X", category: "Currency",         target: false}  # pegged
+
+# Assets present in the provided CSV that are dropped entirely
+dropped_csv_assets: ["USD/IRR (proxy)"]
+
+random_state: 42
+
+# Google Cloud project for the GDELT BigQuery queries (sandbox, no billing)
+gcp_project: fleet-unison-431404-n2
+
+# Live app (Phase 13): trading days of price history to download before computing
+# features. Phase 6 truncation test: 300 days reproduce the training features
+# exactly; 200 do not (the 250-day z-scores of the price spreads need > 250 days).
+# PLAN.md said ~90; 300 is what the features actually require.
+live_lookback_trading_days: 300
