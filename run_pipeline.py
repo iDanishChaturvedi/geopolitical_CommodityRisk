@@ -48,10 +48,6 @@ def main():
     step("Phase 12 add-on: forward-test track record vs documented news events")
     from src.event_check import main as event_check
     event_check()
-
-    step("Phase 12 add-on: alert accuracy per asset (forward test, real outcomes)")
-    from src.alert_check import main as alert_check
-    alert_check()
     step("done")
 
 

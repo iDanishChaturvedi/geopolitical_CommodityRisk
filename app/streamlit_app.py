@@ -265,28 +265,6 @@ elif page == "Track record":
                  .style.format({"pos_rate": "{:.1%}", "pr_auc": "{:.3f}", "lift": "{:.2f}×", "brier": "{:.3f}",
                                 "recall": "{:.1%}"}), width="stretch", hide_index=True)
 
-    # Alert accuracy per asset (src/alert_check.py): did a big move (volatility jump) really follow
-    # each alert, and was the week really calm when there was no alert? Real outcomes, forward test only.
-    if (path("results_dir") / "alert_accuracy_by_asset.csv").exists():
-        st.subheader("Alert accuracy by asset")
-        s = results("alert_accuracy_summary.csv").set_index("assets").loc["all 30 assets"]
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Big moves caught", f"{s['big_moves_caught']:.0%}", f"random alerter {s['random_caught']:.0%}",
-                  delta_color="off")
-        c2.metric("Calm calls right", f"{s['calm_calls_right']:.0%}", f"random alerter {s['random_calm_right']:.0%}",
-                  delta_color="off")
-        c3.metric("Alerts followed by a big move", f"{s['alert_hit_rate']:.0%}", f"random {s['random_hit_rate']:.0%}",
-                  delta_color="off")
-        c4.metric("Ranking (big-move day above calm day)", f"{s['ranking_auc']:.0%}", "coin flip 50%", delta_color="off")
-        st.caption("Average over the 30 assets (each counts equally), forward test Jun–Dec 2026, alert = probability "
-                   f"≥ {meta['threshold']:.3f}. A big move (volatility jump) = a 5-day move larger than 1.5× the "
-                   "asset's normal 5-day volatility, from real prices. 'Random alerter' fires on the same share of days.")
-        aa = results("alert_accuracy_by_asset.csv")
-        pct = ["alert_hit_rate", "big_moves_caught", "calm_calls_right", "accuracy", "ranking_auc"]
-        st.dataframe(aa[["asset", "category", "big_moves", "alerts", "correct_alerts", "false_alarms", "missed_moves"]
-                        + pct].sort_values("ranking_auc", ascending=False)
-                     .style.format({c: "{:.0%}" for c in pct}, na_rep="—"), width="stretch", hide_index=True)
-
 # ---------------------------------------------------------------------
 # 5. about
 # ---------------------------------------------------------------------
