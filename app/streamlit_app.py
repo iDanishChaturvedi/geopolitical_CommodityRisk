@@ -223,6 +223,15 @@ elif page == "Track record":
     st.caption("PR-AUC: ranking quality (random = positive rate). Brier: probability error (lower is better). "
                "F1/recall at the alert threshold; shown only for the selected model.")
     fp = results("forward_test_predictions.csv")
+    # Robustness: one asset with a very high big-move rate (USD/TRY, steady lira depreciation
+    # in 2026) inflates the pooled PR-AUC, so the fairer figure without it is shown too.
+    from sklearn.metrics import average_precision_score
+    nt = fp[fp["asset"] != "USD/TRY"]
+    ap_all, ap_nt = average_precision_score(fp["y"], fp["p"]), average_precision_score(nt["y"], nt["p"])
+    st.info(f"**Read with care:** USD/TRY had a big move in {fp.loc[fp['asset'] == 'USD/TRY', 'y'].mean():.0%} "
+            f"of forward-test weeks, which inflates the pooled score. All assets: PR-AUC {ap_all:.3f} "
+            f"({ap_all / fp['y'].mean():.2f}× random). Without USD/TRY: PR-AUC {ap_nt:.3f} vs base rate "
+            f"{nt['y'].mean():.3f} (**{ap_nt / nt['y'].mean():.2f}× random**), a modest but consistent edge.")
     asset = st.selectbox("Asset", sorted(fp["asset"].unique()))
     g = fp[fp["asset"] == asset]
     fig = go.Figure()

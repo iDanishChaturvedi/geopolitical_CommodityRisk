@@ -121,8 +121,15 @@ give the same numbers as BigQuery (checked for 2026-12-01).
 | Always-0 | 0.178 | 0.178 | 0 | 0 |
 | Volatility-regime rule | 0.127 | — | 0.056 | 0.049 |
 
-Best categories: currencies (lift 3.2× over the base rate) and agriculture (1.9×); weakest:
-industrial metals (1.2×). Driven by the asset's own volatility (`vol_ratio`, `vol_20`).
+**Caution — USD/TRY inflates the pooled 0.420.** In 2026 the lira depreciated steadily, so
+USD/TRY had a big move in 77% of forward-test weeks (23% in training); the model ranks it
+correctly, and one very-high-base-rate asset lifts a pooled PR-AUC. **Without USD/TRY: PR-AUC
+0.244 vs base rate 0.157 (1.55× random)**, in line with CV (1.67×). The model beats random on
+28 of 30 assets (median per-asset lift 1.55×): a modest but consistent edge.
+
+Best categories: currencies (lift 3.2×; 1.65× without USD/TRY, still the best, helped by managed
+currencies with flat spells then jumps) and agriculture (1.9×); weakest: industrial metals (1.2×;
+only 2 assets and ≈30 big moves). Driven by the asset's own volatility (`vol_ratio`, `vol_20`).
 
 **Research question — does the tension score add predictive value?** No detectable value.
 Ablation (a): CV PR-AUC 0.2500 with tension vs 0.2523 without; forward test 0.4196 vs 0.4185,
