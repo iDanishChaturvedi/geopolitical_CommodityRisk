@@ -146,6 +146,23 @@ big moves its prediction the day before was below the asset's base rate. Example
 on 8 July 2026 (Brent +14%, heating oil +22% in 5 days). The GDELT country-pair measure also missed
 the late-November Hormuz shipping fighting. Figure: `reports/figures/P12_forward_events.png`.
 
+**Alert accuracy per asset** (`src/alert_check.py`, forward test, alert = probability ≥ 0.124;
+a big move = a 5-day "volatility jump" larger than 1.5× the asset's normal 5-day volatility, from real
+prices). Average over the 30 assets, against a random alerter that fires on the same share of days:
+
+| | Model | Random alerter |
+|---|---|---|
+| Big moves caught (an alert the day before) | **77%** | 65% |
+| Calm calls right (no alert, no big move) | **93%** | 82% |
+| Alerts followed by a big move | 22% | 18% |
+| Ranking: big-move day scored above a calm day | **65%** | 50% |
+| Accuracy (all calls) | 47% | — |
+
+Without USD/TRY: 77%, 93%, 20%, 64%. The ranking beats a coin flip on 27 of 30 assets (not on
+silver, USD/ILS, natural gas). The alert fires on 65% of days by design (it favours catching
+moves), so plain accuracy is low; the calm calls are the reliable part. Per asset:
+`reports/results/alert_accuracy_by_asset.csv`, figure `P12_alert_accuracy.png`.
+
 ## Key decisions (with evidence)
 
 - **Provided CSV:** 494,325 rows → 19,773 genuine (25 country copies of one USD series) →

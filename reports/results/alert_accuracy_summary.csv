@@ -1,0 +1,3 @@
+assets,n_assets,alert_hit_rate,big_moves_caught,calm_calls_right,accuracy,ranking_auc,random_hit_rate,random_caught,random_calm_right,alert_share,assets_beating_random_ranking
+all 30 assets,30,0.2161,0.7736,0.9286,0.4669,0.6488,0.1777,0.6503,0.8223,0.6503,27
+without USD/TRY,29,0.1964,0.7658,0.9286,0.4565,0.6387,0.1573,0.6382,0.8427,0.6382,26
