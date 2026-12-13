@@ -1,9 +1,0 @@
-{
-  "accuracy_threshold": 0.4,
-  "accuracy_threshold_source": "max accuracy on CV fold 5",
-  "fold5_accuracy": 0.8410666666666666,
-  "alert_threshold": 0.12374762445688248,
-  "alert_threshold_source": "max F1 on CV fold 5",
-  "fold5_start": "2025-11-10",
-  "fold5_end": "2026-05-11"
-}

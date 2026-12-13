@@ -48,10 +48,6 @@ def main():
     step("Phase 12 add-on: forward-test track record vs documented news events")
     from src.event_check import main as event_check
     event_check()
-
-    step("Phase 12 add-on: accuracy with thresholds chosen on CV fold 5 (vs always-0)")
-    from src.accuracy_check import main as accuracy_check
-    accuracy_check()
     step("done")
 
 

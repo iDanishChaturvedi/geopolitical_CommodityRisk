@@ -45,8 +45,7 @@ Per-asset rates: `reports/results/target_positive_rate.csv`.
 - **F1 and recall on class 1**: at a threshold chosen on the last CV fold
 - **Brier score**: quality of the predicted probabilities
 
-Accuracy is **not** used to select or tune: predicting "no big move" every day already scores
-about 85%. It is still reported, next to that baseline, in "Accuracy" under Results.
+Accuracy is **not** used: predicting "no big move" every day already scores about 85%.
 
 **Success means** beating both baselines (always-0 and a volatility-regime rule)
 on the **forward test (June 2026 → today)**. It also means answering, with an
@@ -146,22 +145,6 @@ escalation vs 16.5% otherwise, but the model did not anticipate them: for 9 of t
 big moves its prediction the day before was below the asset's base rate. Example: the truce collapse
 on 8 July 2026 (Brent +14%, heating oil +22% in 5 days). The GDELT country-pair measure also missed
 the late-November Hormuz shipping fighting. Figure: `reports/figures/P12_forward_events.png`.
-
-**Accuracy** (`src/accuracy_check.py`; thresholds chosen on CV fold 5, 10 Nov 2025 – 11 May 2026,
-never on the forward test). Forward test, 3,900 rows:
-
-| Rule | Accuracy | Balanced acc. | Recall | "No move" calls right |
-|---|---|---|---|---|
-| Always 0 (never predict a move) | 82.2% | 50.0% | 0% | 82.2% |
-| Model, alert threshold 0.124 (max F1) | 46.7% | 60.9% | 83.0% | 91.3% |
-| Model, accuracy threshold 0.400 (max accuracy) | **84.2%** | 55.6% | 11.3% | 83.9% |
-| — same, without USD/TRY | 84.2% (always 0: 84.3%) | 50.1% | 0.2% | 84.3% |
-
-So accuracy clears 80%, but only by 2 points over always-0, and that gain comes from USD/TRY
-(78 of its 81 calls at 0.40). Accuracy cannot show the model's skill here. The ranking does:
-without USD/TRY, rows predicted below 0.10 had a big move 6.5% of the time, 0.10–0.20 15.1%,
-0.20–0.30 24.3%, above 0.30 40.0% (base rate 15.7%; all assets, top 10% riskiest rows: 44.6% vs 17.8%).
-Tables: `reports/results/accuracy_summary.csv`, `accuracy_by_band.csv`; figure `P12_accuracy.png`.
 
 ## Key decisions (with evidence)
 

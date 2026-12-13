@@ -265,27 +265,6 @@ elif page == "Track record":
                  .style.format({"pos_rate": "{:.1%}", "pr_auc": "{:.3f}", "lift": "{:.2f}×", "brier": "{:.3f}",
                                 "recall": "{:.1%}"}), width="stretch", hide_index=True)
 
-    # Accuracy, reported fairly (src/accuracy_check.py): thresholds chosen on CV fold 5, never on
-    # the forward test, and always shown next to "always 0" (never predict a move).
-    if (path("results_dir") / "accuracy_summary.csv").exists():
-        st.subheader("Accuracy: how often was the model right?")
-        acc = results("accuracy_summary.csv")
-        acc = acc[acc["data"] != "CV fold 5 (threshold chosen here)"]
-        st.dataframe(acc[["data", "rule", "accuracy", "balanced_accuracy", "recall", "precision", "npv", "alert_rate"]]
-                     .rename(columns={"npv": "'no move' calls right"})
-                     .style.format({c: "{:.1%}" for c in ["accuracy", "balanced_accuracy", "recall", "precision",
-                                                          "'no move' calls right", "alert_rate"]}, na_rep="—"),
-                     width="stretch", hide_index=True)
-        band = results("accuracy_by_band.csv")
-        st.dataframe(band[["data", "band", "n", "share_of_rows", "big_move_rate"]]
-                     .style.format({"share_of_rows": "{:.1%}", "big_move_rate": "{:.1%}"}),
-                     width="stretch", hide_index=True)
-        st.caption("Most weeks have no big move, so 'always 0' is already about 82% accurate: accuracy alone cannot "
-                   "show skill. At the accuracy threshold (chosen on the last training fold) the model reaches 84.2% "
-                   "vs 82.2%, but almost all of its alerts are USD/TRY; without USD/TRY it equals always-0. "
-                   "The model's value shows in the bands: the higher the predicted probability, the more often a big "
-                   "move actually followed (6.5% below 0.10 up to 40% above 0.30, without USD/TRY).")
-
 # ---------------------------------------------------------------------
 # 5. about
 # ---------------------------------------------------------------------
