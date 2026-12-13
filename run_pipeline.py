@@ -49,6 +49,10 @@ def main():
     from src.event_check import main as event_check
     event_check()
 
+    step("Phase 12 add-on: HIGH ALERT threshold (max F0.5 on CV fold 5)")
+    from src.high_alert import main as high_alert
+    high_alert()
+
     step("Phase 12 add-on: alert accuracy per asset (forward test, real outcomes)")
     from src.alert_check import main as alert_check
     alert_check()

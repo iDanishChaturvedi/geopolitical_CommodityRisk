@@ -163,6 +163,20 @@ silver, USD/ILS, natural gas). The alert fires on 65% of days by design (it favo
 moves), so plain accuracy is low; the calm calls are the reliable part. Per asset:
 `reports/results/alert_accuracy_by_asset.csv`, figure `P12_alert_accuracy.png`.
 
+**HIGH ALERT level** (`src/high_alert.py`): the model and the normal alert are unchanged; a second,
+stricter level fires at probability ≥ 0.225, the threshold with the best F0.5 (precision counts twice
+as much as recall) on CV fold 5, chosen before the forward test. Forward test, pooled over assets:
+
+| | Alerts (share of days) | Followed by a big move | Big moves caught |
+|---|---|---|---|
+| Normal alert (≥ 0.124) | 2,536 (65%) | 23% | 83% |
+| **HIGH ALERT (≥ 0.225)** | 643 (16%) | **36%** | 33% |
+| Random | — | 18% | — |
+| Without USD/TRY: normal / HIGH / random | 2,406 / 533 | 20% / 25% / 16% | 80% / 22% |
+
+High alerts cut false alarms (64% of high alerts were false vs 77% of normal alerts), but the gain is
+modest outside USD/TRY: a 5-day big move rarely becomes likely from market data alone.
+
 ## Key decisions (with evidence)
 
 - **Provided CSV:** 494,325 rows → 19,773 genuine (25 country copies of one USD series) →

@@ -22,6 +22,10 @@ Fair comparison: a RANDOM alerter that fires on the same share of days. It would
 big moves at a rate equal to its alert share, and its calm calls would be right at the
 asset's no-move rate. The model's skill is the gap above that.
 
+HIGH ALERT (src/high_alert.py): a stricter second level, p >= high_threshold (max F0.5 on
+CV fold 5, also chosen before the forward test). Reported the same way: how many high alerts,
+how many came true, how many big moves they caught.
+
 Aggregate: the plain average over the 30 assets (each asset counts equally), and the
 same without USD/TRY (77% big-move weeks in 2026 from steady lira depreciation; it would
 otherwise flatter the averages).
@@ -45,7 +49,7 @@ def _ratio(a, b):
     return a / b if b else np.nan
 
 
-def asset_table(fp: pd.DataFrame, threshold: float) -> pd.DataFrame:
+def asset_table(fp: pd.DataFrame, threshold: float, high: float = np.inf) -> pd.DataFrame:
     rows = []
     for asset, g in fp.groupby("asset"):
         y = g["y"].astype(int).to_numpy()
@@ -64,7 +68,10 @@ def asset_table(fp: pd.DataFrame, threshold: float) -> pd.DataFrame:
             "ranking_auc": roc_auc_score(y, g["p"]) if 0 < y.sum() < len(y) else np.nan,
             # what a random alerter firing on the same share of days would score
             "random_hit_rate": base, "random_caught": alert_share, "random_calm_right": 1 - base,
-            "alert_share": alert_share})
+            "alert_share": alert_share,
+            # stricter HIGH ALERT level (inf = not configured -> never fires)
+            "high_alerts": int((g["p"] >= high).sum()),
+            "high_correct": int(((g["p"] >= high) & (g["y"] == 1)).sum())})
     return pd.DataFrame(rows)
 
 
@@ -73,8 +80,17 @@ def summary(t: pd.DataFrame) -> pd.DataFrame:
     cols = METRICS + ["random_hit_rate", "random_caught", "random_calm_right", "alert_share"]
     out = []
     for name, d in {"all 30 assets": t, "without USD/TRY": t[t["asset"] != "USD/TRY"]}.items():
+        hi_n, hi_ok, moves = d["high_alerts"].sum(), d["high_correct"].sum(), d["big_moves"].sum()
         out.append({"assets": name, "n_assets": len(d), **d[cols].mean().to_dict(),
-                    "assets_beating_random_ranking": int((d["ranking_auc"] > 0.5).sum())})
+                    "assets_beating_random_ranking": int((d["ranking_auc"] > 0.5).sum()),
+                    # high alerts are rare per asset, so they are POOLED over assets (not averaged)
+                    "normal_alerts_total": int(d["alerts"].sum()),
+                    "normal_alert_hit_rate_pooled": d["correct_alerts"].sum() / d["alerts"].sum(),
+                    "high_alerts_total": int(hi_n), "high_alert_share": hi_n / d["days"].sum(),
+                    "high_alert_hit_rate_pooled": hi_ok / hi_n if hi_n else np.nan,
+                    "high_alert_caught_pooled": hi_ok / moves,
+                    "base_rate_pooled": moves / d["days"].sum(),
+                    "assets_with_high_alerts": int((d["high_alerts"] > 0).sum())})
     return pd.DataFrame(out)
 
 
@@ -103,14 +119,14 @@ def main():
     res = path("results_dir")
     meta = json.loads((path("models_dir") / "metadata.json").read_text())
     fp = pd.read_csv(res / "forward_test_predictions.csv", parse_dates=["Date"])
-    t = asset_table(fp, meta["threshold"])
+    t = asset_table(fp, meta["threshold"], meta.get("high_threshold", np.inf))
     s = summary(t)
     t.round(4).to_csv(res / "alert_accuracy_by_asset.csv", index=False)
     s.round(4).to_csv(res / "alert_accuracy_summary.csv", index=False)
     figure(t, path("figures_dir") / "P12_alert_accuracy.png")
     pd.set_option("display.width", 220)
     print(t[["asset", "big_moves", "alerts", "alert_hit_rate", "big_moves_caught", "calm_calls_right",
-             "accuracy", "ranking_auc"]].round(3).to_string(index=False))
+             "accuracy", "ranking_auc", "high_alerts", "high_correct"]].round(3).to_string(index=False))
     print(s.round(3).T.to_string())
 
 

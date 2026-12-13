@@ -275,5 +275,13 @@
   "files": {
     "eval_model": "models/pipeline_eval.joblib (train only; forward-test track record)",
     "production_model": "models/pipeline.joblib (train + forward test; live predictions)"
+  },
+  "high_threshold": 0.22533492743968964,
+  "high_threshold_source": "max F0.5 on CV fold 5",
+  "high_threshold_fold5": {
+    "f_beta": 0.3264671589584143,
+    "precision": 0.3421588594704684,
+    "recall": 0.27586206896551724,
+    "alert_share": 0.13093333333333335
   }
 }
