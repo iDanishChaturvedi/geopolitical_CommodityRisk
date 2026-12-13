@@ -125,9 +125,6 @@ def predict_latest(panel: pd.DataFrame, pipe, meta: dict) -> pd.DataFrame:
     rows["base_rate"] = rows["asset"].map(meta["base_rates"])
     rows["relative_risk"] = rows["p"] / rows["base_rate"]
     rows["alert"] = rows["p"] >= meta["threshold"]
-    # stricter second level (src/high_alert.py); absent in old metadata -> never fires
-    rows["high_alert"] = rows["p"] >= meta.get("high_threshold", float("inf"))
-    rows["level"] = np.where(rows["high_alert"], "HIGH ALERT", np.where(rows["alert"], "alert", "calm"))
     return rows.sort_values("p", ascending=False).reset_index(drop=True)
 
 

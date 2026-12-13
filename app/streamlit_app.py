@@ -106,18 +106,15 @@ if page == "Live risk":
     need_live()
     latest = preds["Date"].max().date()
     st.title("Live risk of a big move in the next 5 trading days")
-    hi = meta.get("high_threshold")
-    st.caption(f"Based on closing prices of {latest} and news up to the day before · alert at "
-               f"{meta['threshold']:.1%}" + (f", HIGH ALERT at {hi:.1%}" if hi else "") +
-               " (both chosen on the last CV fold). Alert = 'not clearly calm' (catches most big moves); "
-               "HIGH ALERT = stricter, fewer false alarms.")
+    st.caption(f"Based on closing prices of {latest} and news up to the day before · threshold for an alert "
+               f"{meta['threshold']:.2f} (chosen on the last CV fold)")
     asset = st.selectbox("Asset", preds["asset"].tolist(), index=0)
     r = preds[preds["asset"] == asset].iloc[0]
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Probability of a big move", f"{r['p']:.1%}")
     c2.metric("This asset's base rate", f"{r['base_rate']:.1%}")
     c3.metric("Relative risk", f"{r['relative_risk']:.2f}×")
-    c4.metric("Level", r["level"])
+    c4.metric("Alert", "YES" if r["alert"] else "no")
 
     st.subheader("All assets, ranked by risk")
     fig = go.Figure()
@@ -128,14 +125,11 @@ if page == "Live risk":
                     marker=dict(symbol="line-ns", size=14, line=dict(width=2, color=INK2)),
                     hovertemplate="%{y} base rate: %{x:.1%}<extra></extra>")
     fig.add_vline(x=meta["threshold"], line_dash="dash", line_color=ORANGE,
-                  annotation_text="alert", annotation_position="top")
-    if hi:
-        fig.add_vline(x=hi, line_dash="dash", line_color=RED_POS, annotation_text="HIGH ALERT",
-                      annotation_position="top")
+                  annotation_text="alert threshold", annotation_position="top")
     fig.update_layout(height=760, xaxis_tickformat=".0%", margin=dict(l=10, r=10, t=30, b=10),
                       legend=dict(orientation="h", y=1.03), plot_bgcolor="white")
     st.plotly_chart(fig, width="stretch")
-    table = preds[["asset", "category", "p", "base_rate", "relative_risk", "level"]].rename(columns={
+    table = preds[["asset", "category", "p", "base_rate", "relative_risk", "alert"]].rename(columns={
         "p": "probability", "base_rate": "base rate", "relative_risk": "relative risk"})
     st.dataframe(table.style.format({"probability": "{:.1%}", "base rate": "{:.1%}", "relative risk": "{:.2f}×"}),
                  width="stretch", hide_index=True)
@@ -246,8 +240,6 @@ elif page == "Track record":
     fig.add_scatter(x=hits["Date"], y=[0.01] * len(hits), mode="markers", name="actual big move (next 5 days)",
                     marker=dict(symbol="line-ns", size=16, line=dict(width=2, color=ORANGE)))
     fig.add_hline(y=meta["threshold"], line_dash="dash", line_color=INK2, annotation_text="alert threshold")
-    if meta.get("high_threshold"):
-        fig.add_hline(y=meta["high_threshold"], line_dash="dot", line_color=RED_POS, annotation_text="HIGH ALERT")
     # Documented news events in the test period (hand-curated, with sources): red = escalation, blue = de-escalation
     ev_file = path("raw_dir") / "events_forward_2026.csv"
     fev = pd.read_csv(ev_file, parse_dates=["date"]) if ev_file.exists() else pd.DataFrame()
@@ -289,21 +281,10 @@ elif page == "Track record":
         st.caption("Average over the 30 assets (each counts equally), forward test Jun–Dec 2026, alert = probability "
                    f"≥ {meta['threshold']:.3f}. A big move (volatility jump) = a 5-day move larger than 1.5× the "
                    "asset's normal 5-day volatility, from real prices. 'Random alerter' fires on the same share of days.")
-        if "high_alerts_total" in s and s["high_alerts_total"] > 0:
-            n = results("alert_accuracy_summary.csv").set_index("assets").loc["without USD/TRY"]
-            st.markdown(
-                f"**HIGH ALERT (probability ≥ {meta['high_threshold']:.1%}, chosen on the last CV fold to cut false "
-                f"alarms):** {s['high_alerts_total']:.0f} high alerts ({s['high_alert_share']:.0%} of days); "
-                f"**{s['high_alert_hit_rate_pooled']:.0%} were followed by a big move**, vs "
-                f"{s['normal_alert_hit_rate_pooled']:.0%} for normal alerts and {s['base_rate_pooled']:.0%} at random; "
-                f"they caught {s['high_alert_caught_pooled']:.0%} of big moves. Without USD/TRY: "
-                f"{n['high_alert_hit_rate_pooled']:.0%} vs {n['normal_alert_hit_rate_pooled']:.0%} vs "
-                f"{n['base_rate_pooled']:.0%}: fewer false alarms, but a modest gain.")
         aa = results("alert_accuracy_by_asset.csv")
         pct = ["alert_hit_rate", "big_moves_caught", "calm_calls_right", "accuracy", "ranking_auc"]
-        cols_hi = [c for c in ["high_alerts", "high_correct"] if c in aa]
         st.dataframe(aa[["asset", "category", "big_moves", "alerts", "correct_alerts", "false_alarms", "missed_moves"]
-                        + pct + cols_hi].sort_values("ranking_auc", ascending=False)
+                        + pct].sort_values("ranking_auc", ascending=False)
                      .style.format({c: "{:.0%}" for c in pct}, na_rep="—"), width="stretch", hide_index=True)
 
 # ---------------------------------------------------------------------
@@ -322,8 +303,7 @@ where they match Yahoo). Tension: GDELT 2.0 events (BigQuery history; GDELT's pu
 verified identical) plus the Caldara–Iacoviello GPR index.
 
 **Model.** {meta['model']} ({meta['imbalance']} class handling) chosen by time-series cross-validation on PR-AUC;
-alert threshold {meta['threshold']:.2f} (max F1) and HIGH ALERT threshold {meta.get('high_threshold', float('nan')):.2f}
-(max F0.5, fewer false alarms), both chosen on the last CV fold. Live predictions use the model refit on all
+alert threshold {meta['threshold']:.2f} chosen on the last CV fold. Live predictions use the model refit on all
 labelled data up to {meta['dates']['production_refit_end']}.
 """)
     st.subheader("Audit of the provided dataset")
