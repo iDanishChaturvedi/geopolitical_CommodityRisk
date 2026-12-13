@@ -74,7 +74,7 @@ python -m ipykernel install --sys-prefix --name mini --display-name "Python 3 (m
 
 ```
 python run_pipeline.py                  # Phases 3-12: download, clean, features, CV, train, evaluate (~2.5 h)
-python -m src.train phase12 10          # Phase 12 only (tuning resumes from saved searches)
+python -m src.train phase12 10          # Phase 12 only (reuses a saved search only if the training data is unchanged)
 python run_pipeline.py --skip-download  # same, reusing data/raw/
 streamlit run app/streamlit_app.py      # the GUI
 python -m nbconvert --to notebook --execute --inplace notebooks/0X_*.ipynb   # re-run a notebook
@@ -157,7 +157,8 @@ not significant). Full tables: `reports/results/`, figures `reports/figures/P12_
   (≈0.123 → 0.19–0.22); `none` is kept unless another option is > 0.002 PR-AUC better.
 - **Laptop memory:** Phase 12 was stopped three times for low memory (16 GB laptop). Random
   forest therefore uses 2 cores, 50% row samples and depth ≤ 16; tuning is resumable
-  (finished searches in `reports/results/tuning_<model>.csv` are reused).
+  (a finished search, `reports/results/tuning_<model>.csv`, is reused only when its data
+  fingerprint `tuning_<model>.json` matches the current training data).
 - **Live tension:** the last day of the BigQuery history was downloaded mid-day (incomplete),
   so the app trusts the history only up to the day before and rebuilds later days from
   GDELT's 15-minute files.

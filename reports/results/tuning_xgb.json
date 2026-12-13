@@ -1,0 +1,9 @@
+{
+  "rows": 84761,
+  "start": "2015-02-02",
+  "end": "2026-05-11",
+  "positives": 12981,
+  "feature_sum": 114338391.341,
+  "n_iter": 10,
+  "space": "['model__colsample_bytree', 'model__learning_rate', 'model__max_depth', 'model__min_child_weight', 'model__n_estimators', 'model__reg_lambda', 'model__subsample', 'select__k']"
+}

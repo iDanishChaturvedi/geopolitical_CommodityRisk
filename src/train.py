@@ -354,14 +354,26 @@ def _parse_param(v):
     return v.item() if hasattr(v, "item") else v
 
 
+def data_fingerprint(train: pd.DataFrame, n_iter: int, model: str) -> dict:
+    """What a saved search depends on: the training rows, the labels, the search size
+    and the model's search space. A saved search is reused only if all of them match."""
+    return {"rows": int(len(train)), "start": str(train["Date"].min().date()),
+            "end": str(train["Date"].max().date()), "positives": int(train["y"].sum()),
+            "feature_sum": round(float(train[OWN_FEATURES].sum().sum()), 3),
+            "n_iter": int(n_iter), "space": str(sorted(PARAM_SPACE[model]))}
+
+
 def tune(train, splits, n_iter: int, models=MODELS, resume: bool = True) -> pd.DataFrame:
     """RandomizedSearchCV per model on the date-based CV folds, scored on PR-AUC.
 
-    resume=True: a model whose tuning_<model>.csv already holds n_iter candidates
-    is not searched again; its saved results are read back. The search is
-    deterministic (random_state), so this gives the same result as re-running it,
-    and a run stopped part-way (e.g. low memory) does not lose finished models.
+    resume=True: a model whose tuning_<model>.csv was saved for EXACTLY the same
+    training data and search (fingerprint in tuning_<model>.json) is not searched
+    again; its saved results are read back. The search is deterministic
+    (random_state), so this gives the same result as re-running it, and a run
+    stopped part-way (e.g. low memory) does not lose finished models. After new
+    data is downloaded the fingerprint differs and the search runs again.
     """
+    import json
     from sklearn.model_selection import RandomizedSearchCV
 
     imb = chosen_imbalance()
@@ -372,9 +384,12 @@ def tune(train, splits, n_iter: int, models=MODELS, resume: bool = True) -> pd.D
     for model in models:
         t0 = time.time()
         out = path("results_dir") / f"tuning_{model}.csv"
-        if resume and out.exists() and len(pd.read_csv(out)) == n_iter:
+        fp_file = out.with_suffix(".json")
+        fp = data_fingerprint(train, n_iter, model)
+        saved_fp = json.loads(fp_file.read_text()) if fp_file.exists() else None
+        if resume and out.exists() and saved_fp == fp:
             cvr = pd.read_csv(out)
-            print(f"  {model:7s} reusing saved search {out.name} ({n_iter} candidates)")
+            print(f"  {model:7s} reusing saved search {out.name} (same data, {n_iter} candidates)")
         else:
             search = RandomizedSearchCV(build_pipeline(model, imb[model], pos_weight=pos_w),
                                         PARAM_SPACE[model], n_iter=n_iter, scoring="average_precision",
@@ -383,6 +398,7 @@ def tune(train, splits, n_iter: int, models=MODELS, resume: bool = True) -> pd.D
             search.fit(train[feature_columns()], y)
             cvr = pd.DataFrame(search.cv_results_)
             cvr.to_csv(out, index=False)
+            fp_file.write_text(json.dumps(fp, indent=2))
         best = cvr.loc[cvr["rank_test_score"].idxmin()]
         fold_scores = [best[f"split{i}_test_score"] for i in range(len(splits))]
         rows.append({"model": model, "imbalance": imb[model], "cv_pr_auc": best["mean_test_score"],
