@@ -138,6 +138,14 @@ features does not lower PR-AUC. Ablation (b), Jan 2024 – May 2026: GDELT + GPR
 vs no tension 0.230 vs the provided CSV's hand-made `Tension_Level` 0.227 (3 folds; suggestive,
 not significant). Full tables: `reports/results/`, figures `reports/figures/P12_*.png`.
 
+**Track record vs real news events** (`src/event_check.py`, events with sources in
+`data/raw/events_forward_2026.csv`): around the June–December 2026 escalations, war-sensitive assets
+(oil, heating oil, gold, USD/ILS, defense ETF) had a big move in 21.4% of windows containing an
+escalation vs 16.5% otherwise, but the model did not anticipate them: for 9 of the 10 asset-event
+big moves its prediction the day before was below the asset's base rate. Example: the truce collapse
+on 8 July 2026 (Brent +14%, heating oil +22% in 5 days). The GDELT country-pair measure also missed
+the late-November Hormuz shipping fighting. Figure: `reports/figures/P12_forward_events.png`.
+
 ## Key decisions (with evidence)
 
 - **Provided CSV:** 494,325 rows → 19,773 genuine (25 country copies of one USD series) →

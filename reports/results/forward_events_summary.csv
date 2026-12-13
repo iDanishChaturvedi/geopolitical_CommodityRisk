@@ -1,0 +1,8 @@
+event_date,type,gdelt_spike_x,assets,big_moves,mean_p_before,alerts_before,caught_before,mean_p_after,big_move_share,normal_share
+2026-06-07,escalation,1.7,6,1,0.1686,6,1,0.1574,0.1667,0.1731
+2026-06-09,escalation,2.0,6,2,0.1574,5,1,0.1519,0.3333,0.1731
+2026-06-17,de-escalation,0.9,6,2,0.1634,4,1,0.1573,0.3333,0.1731
+2026-07-08,escalation,1.5,6,3,0.1383,5,3,0.1502,0.5,0.1731
+2026-08-03,de-escalation,0.5,6,1,0.1369,3,1,0.1191,0.1667,0.1731
+2026-09-01,escalation,1.0,6,0,0.1869,6,0,0.1801,0.0,0.1731
+2026-12-03,escalation,0.8,6,1,0.0838,1,1,0.1123,0.1667,0.1731

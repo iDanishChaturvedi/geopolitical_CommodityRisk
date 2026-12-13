@@ -240,9 +240,25 @@ elif page == "Track record":
     fig.add_scatter(x=hits["Date"], y=[0.01] * len(hits), mode="markers", name="actual big move (next 5 days)",
                     marker=dict(symbol="line-ns", size=16, line=dict(width=2, color=ORANGE)))
     fig.add_hline(y=meta["threshold"], line_dash="dash", line_color=INK2, annotation_text="alert threshold")
+    # Documented news events in the test period (hand-curated, with sources): red = escalation, blue = de-escalation
+    ev_file = path("raw_dir") / "events_forward_2026.csv"
+    fev = pd.read_csv(ev_file, parse_dates=["date"]) if ev_file.exists() else pd.DataFrame()
+    for e in fev.itertuples():
+        fig.add_vline(x=e.date, line_color=RED_POS if e.type == "escalation" else BLUE_NEG, line_width=1, opacity=0.6)
+    if len(fev):
+        top = max(0.3, float(g["p"].max()) + 0.03)
+        fig.add_scatter(x=fev["date"], y=[top] * len(fev), mode="markers", name="news event",
+                        marker=dict(color=[RED_POS if t == "escalation" else BLUE_NEG for t in fev["type"]], size=9),
+                        text=fev["event"], hovertemplate="%{x|%d %b %Y}: %{text}<extra></extra>")
     fig.update_layout(height=380, yaxis_tickformat=".0%", plot_bgcolor="white", margin=dict(l=10, r=10, t=10, b=10),
                       legend=dict(orientation="h", y=1.08))
     st.plotly_chart(fig, width="stretch")
+    if len(fev):
+        st.caption("Vertical lines: documented Iran–Israel–USA events (red = escalation, blue = de-escalation; hover the "
+                   "dots for details). Around them, oil, gold, USD/ILS and the defense ETF made a big move in 21% of "
+                   "windows containing an escalation vs 16.5% otherwise, but the model did not anticipate them "
+                   "(9 of 10 event-driven big moves were predicted below the asset's base rate). "
+                   "Details: notebook 05, `src/event_check.py`.")
     per = results("forward_test_by_group.csv")
     st.subheader("By category")
     st.dataframe(per[per["level"] == "category"][["group", "n", "pos_rate", "pr_auc", "lift", "brier", "recall"]]

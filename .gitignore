@@ -8,6 +8,7 @@ __pycache__/
 data/raw/*
 # ...except the hand-curated event list (with source links), which cannot be re-downloaded
 !data/raw/events.csv
+!data/raw/events_forward_2026.csv
 # The provided CSV is 80 MB (over GitHub's 50 MB warning size); keep it out of git
 data/iran_usa_commodity_prices.csv
 

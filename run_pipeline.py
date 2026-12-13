@@ -44,6 +44,10 @@ def main():
 
     step("Phase 12: tuning, forward test, ablations, SHAP, save models")
     run_phase12(args.n_iter)
+
+    step("Phase 12 add-on: forward-test track record vs documented news events")
+    from src.event_check import main as event_check
+    event_check()
     step("done")
 
 
